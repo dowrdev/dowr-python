@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dowr"
+version = "0.0.1"
+description = "Command-line tool for Dowr, the end-to-end AI documentation service. Early development release."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Dowr", email = "contact@dowr.dev" }]
+keywords = ["documentation", "docs-as-code", "technical-writing", "cli"]
+classifiers = [
+  "Development Status :: 1 - Planning",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Documentation",
+  "Topic :: Software Development :: Documentation",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://dowr.dev"
+Source = "https://github.com/dowrdev/dowr-python"
+Issues = "https://github.com/dowrdev/dowr-python/issues"
+
+[project.scripts]
+dowr = "dowr.cli:main"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/dowr", "tests", "README.md", "LICENSE", "SECURITY.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dowr"]
